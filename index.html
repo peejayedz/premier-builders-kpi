@@ -73,6 +73,25 @@
   .tile .value { font-size: 34px; font-weight: 650; letter-spacing: -0.02em; margin: 6px 0 8px; font-variant-numeric: tabular-nums; }
   .tile .value.muted { color: var(--ink-3); }
   .tile .frac { font-size: 12px; color: var(--ink-2); margin: -4px 0 8px; font-variant-numeric: tabular-nums; }
+  /* v1.14.0: plain numbers first (Mario, Dec 1) */
+  .tile .value .vof { font-size: 20px; font-weight: 600; color: var(--ink-2); letter-spacing: 0; white-space: nowrap; }
+  .tile .value .vpct { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--chip-none); color: var(--ink-2); font-size: 14px; font-weight: 650; letter-spacing: 0; }
+  .tile .say { font-size: 13px; color: var(--ink); margin: -2px 0 8px; line-height: 1.35; }
+  .plain { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-top: 16px; }
+  .plain h3 { margin: 0 0 8px; font-size: 14px; }
+  .plain ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; line-height: 1.4; }
+  .plain b { font-variant-numeric: tabular-nums; }
+  .plain .muted { color: var(--ink-3); }
+  .booked { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .booked .head { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+  .booked .stack { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--chip-none); margin-bottom: 10px; }
+  .booked .stack span { display: block; height: 100%; }
+  .booked .parts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+  .booked .parts button, .booked .parts span.part { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; display: inline-flex; align-items: center; gap: 6px; }
+  .booked .parts button { cursor: pointer; }
+  .booked .parts button:hover b { text-decoration: underline; }
+  .booked .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .booked .note { font-size: 12px; color: var(--ink-3); margin-top: 8px; }
   .tile .foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; color: var(--ink-2); }
   .tile .view { margin-left: auto; color: var(--link); font-weight: 600; opacity: .85; }
   button.tile:hover .view { opacity: 1; text-decoration: underline; }
@@ -624,22 +643,54 @@ function change(k, c, p) {
 }
 function cmpBox(k, v, f) {
   const p = prev ? prev[k] : null, ch = change(k, v, p);
-  return `<div class="cmpbox"><div class="pv"><span>${esc(bShort())}</span><b>${p === null || p === undefined ? '—' : fmt[f](p)}</b></div>
+  return `<div class="cmpbox"><div class="pv"><span>${esc(bShort())}</span><b>${cmpVal(k, f, p, prev)}</b></div>
     <div class="chg ${ch.state}">${esc(ch.text)}</div></div>`;
 }
 
-// "14 of 28 leads": the numbers behind a rate, from summarize().counts.
-const FRAC_UNIT = {
-  calledWithin5Pct: 'called leads', contactRatePct: 'leads', leadToBookedPct: 'leads booked a call', noShowPct: 'past booked calls',
-  bookedToShowPct: 'past booked calls', leadToShowPct: 'leads showed', contactToQuotePct: 'contacted leads quoted', quoteToContractPct: 'quotes',
-  quoteToClosePct: 'quotes', quoteValue: 'quotes have a $ amount', profit: 'won deals have a profit entered', unmarkedCalls: 'past booked calls', missedCallPct: 'inbound calls missed', ahSharePct: 'leads', ahContactRatePct: 'after-hours leads',
-  bhContactRatePct: 'business-hours leads', ahWithin5Pct: 'called leads', slowLeads: 'called leads',
-  speedToLeadAvgMin: 'leads called', speedToLeadMedianMin: 'leads called', ahSpeedAvgMin: 'leads called',
+// v1.14.0: every rate is shown as its plain numbers first ("28 of 57"), the % beside it, and one sentence that says
+// what the numbers mean (Mario, Dec 1: "maybe just have the number"). Numbers come from summarize().counts = [part, whole].
+const SAY = {
+  contactRatePct: (a, b) => `We reached ${a} of ${b} new leads (talked to them, or they replied).`,
+  bhContactRatePct: (a, b) => `We reached ${a} of the ${b} leads that came in during business hours.`,
+  calledWithin5Pct: (a, b) => `${a} of ${b} leads we called got their first call within 5 minutes.`,
+  slowLeads: (a, b) => `${a} of ${b} leads we called waited 30+ minutes for the first call.`,
+  speedToLeadAvgMin: (a, b) => `Based on the ${a} of ${b} leads we've called so far.`,
+  speedToLeadMedianMin: (a, b) => `Based on the ${a} of ${b} leads we've called so far.`,
+  leadToBookedPct: (a, b) => `${a} of ${b} new leads booked a call.`,
+  bookedToShowPct: (a, b) => `${a} of the ${b} booked calls that already happened showed up.`,
+  noShowPct: (a, b) => `${a} of the ${b} booked calls that already happened didn't show.`,
+  unmarkedCalls: (a, b) => `${a} of the ${b} booked calls that already happened ${a === '1' ? "isn't" : "aren't"} marked Showed or No-show in GHL yet.`,
+  leadToShowPct: (a, b) => `${a} of ${b} new leads booked a call and showed up.`,
+  quoteValue: (a, b) => `${a} of ${b} quotes have a $ amount entered so far.`,
+  contactToQuotePct: (a, b) => `${a} of the ${b} leads we reached got a quote.`,
+  quoteToContractPct: (a, b) => `${a} of ${b} quotes went under contract.`,
+  quoteToClosePct: (a, b) => `${a} of ${b} quotes became a won deal.`,
+  profit: (a, b) => `${a} of ${b} won deals have a profit entered.`,
+  missedCallPct: (a, b) => `${a} of ${b} incoming calls weren't picked up.`,
+  ahSharePct: (a, b) => `${a} of ${b} new leads came in after hours.`,
+  ahContactRatePct: (a, b) => `We reached ${a} of the ${b} after-hours leads.`,
+  ahWithin5Pct: (a, b) => `${a} of ${b} after-hours leads we called got a call within 5 minutes.`,
+  ahSpeedAvgMin: (a, b) => `Based on the ${a} of ${b} after-hours leads we've called so far.`,
 };
-function fracLine(k) {
-  const c = cur?.counts?.[k];
-  if (!c || !FRAC_UNIT[k] || !c[1]) return '';
-  return `<div class="frac">${c[0].toLocaleString()} of ${c[1].toLocaleString()} ${esc(FRAC_UNIT[k])}</div>`;
+const cnt = (k, src = cur) => { const c = src?.counts?.[k]; return c && c[1] ? c : null; };
+const num = x => Number(x).toLocaleString();
+function sayLine(k) {
+  const c = cnt(k);
+  if (!c || !SAY[k]) return '';
+  return `<div class="say">${esc(SAY[k](num(c[0]), num(c[1])))}</div>`;
+}
+// The big number: "28 of 57" with the % in a pill for rates; the normal value for everything else.
+function bigValue(k, f, v) {
+  const c = cnt(k);
+  if (f === 'pct' && c && v !== null && v !== undefined)
+    return `${num(c[0])}<span class="vof"> of ${num(c[1])}</span><span class="vpct">${fmt.pct(v)}</span>`;
+  return fmt[f](v);
+}
+// Same idea for a comparison value: "21 of 39 (54%)".
+function cmpVal(k, f, v, src) {
+  if (v === null || v === undefined) return '—';
+  const c = cnt(k, src);
+  return f === 'pct' && c ? `${num(c[0])} of ${num(c[1])} (${fmt.pct(v)})` : fmt[f](v);
 }
 function tile(k, label, f, goalKey, lowerBetter, drill, note) {
   const v = cur[k];
@@ -648,8 +699,8 @@ function tile(k, label, f, goalKey, lowerBetter, drill, note) {
   const tag = can ? 'button' : 'div';
   return `<${tag} class="tile${cmp.on ? ' cmp' : ''}" data-k="${k}" data-d="${drill || ''}" data-l="${esc(label)}" data-g="${goalKey || ''}" data-f="${f}" data-lb="${lowerBetter ? 1 : ''}" ${can ? `data-drill="${drill}" aria-label="${esc(label)}: view the list"` : ''}>
     <div class="label">${esc(label)}</div>
-    <div class="value ${v === null || v === undefined ? 'muted' : ''}">${fmt[f](v)}</div>
-    ${fracLine(k)}
+    <div class="value ${v === null || v === undefined ? 'muted' : ''}">${bigValue(k, f, v)}</div>
+    ${sayLine(k)}
     ${cmp.on ? cmpBox(k, v, f) : ''}
     <div class="foot">${goalChip(v, goalKey ? pub.targets[goalKey] : null, lowerBetter, f)}${cmp.on ? '' : deltaTxt(v, prev?.[k], f)}${can ? `<span class="view">${records || window.__VOICE_PREVIEW__ ? 'View list →' : '🔒 View list'}</span>` : ''}</div>
   </${tag}>`;
@@ -670,6 +721,47 @@ function barList(entries, total, drillFor) {
   }).join('') + '</div>';
 }
 
+// v1.14.0: the whole period in plain numbers, top to bottom (Mario, Dec 1).
+function plainNumbers() {
+  const can = !!(records || pub.detailsAvailable);
+  const L = (text, drill) => can && drill ? `<a class="lnk" href="#" role="button" data-drill="${esc(drill)}">${text}</a>` : text;
+  const B = x => `<b>${num(x ?? 0)}</b>`;
+  const n = cur.totalLeads || 0;
+  if (!n && !cnt('bookedToShowPct')) return '';
+  const c = k => cnt(k) || [0, 0];
+  const [reached] = c('contactRatePct'), [booked] = c('leadToBookedPct');
+  const [showed, past] = c('bookedToShowPct'), [noShow] = c('noShowPct'), [unmarked] = c('unmarkedCalls');
+  const pctOf = (a, b) => b ? ` <span class="muted">(${Math.round((a / b) * 100)}%)</span>` : '';
+  const items = [
+    L(`${B(n)} new lead${n === 1 ? '' : 's'} came in.`, 'newLeads'),
+    n ? L(`We reached ${B(reached)} of them${pctOf(reached, n)}.`, 'contacted') : null,
+    n ? L(`${B(booked)} of them booked a call${pctOf(booked, n)}.`, 'leadToBooked') : null,
+    past ? `Of the ${B(past)} booked call${past === 1 ? '' : 's'} that already happened: ${L(`${B(showed)} showed up`, 'bookedToShow')}, ${L(`${B(noShow)} didn't show`, 'noShowRate')}${unmarked ? `, ${L(`${B(unmarked)} ${unmarked === 1 ? "isn't" : "aren't"} marked yet`, 'unmarked')}` : ''}.` +
+      (cur.upcomingCalls ? ` ${L(`${B(cur.upcomingCalls)} more coming up`, 'upcoming')}.` : '') : null,
+    L(`${B(cur.quotesSent)} got a quote` + (cur.quotesSent ? ` <span class="muted">(${fmt.usd(cur.quoteValue || 0)} entered on ${num(c('quoteValue')[0])} of them)</span>` : '') + '.', 'quotes'),
+    `${L(`${B(cur.underContract)} under contract`, 'contracts')} · ${L(`${B(cur.closedDeals)} won`, 'won')}${cur.closedDeals ? ` <span class="muted">(${fmt.usd(cur.revenue || 0)})</span>` : ''}.`,
+  ].filter(Boolean);
+  return `<section class="plain"><h3>In plain numbers · ${esc(range.label)}</h3><ol>${items.map(x => `<li>${x}</li>`).join('')}</ol></section>`;
+}
+// v1.14.0: booked calls that already happened, split into showed / didn't show / not marked (adds up to the total).
+function bookedBreakdown() {
+  const c = cnt('bookedToShowPct');
+  const up = cur.upcomingCalls || 0;
+  if (!c && !up) return '';
+  const can = !!(records || pub.detailsAvailable);
+  const total = c ? c[1] : 0, showed = c ? c[0] : 0, no = (cnt('noShowPct') || [0])[0], un = (cnt('unmarkedCalls') || [0])[0];
+  const part = (n, label, color, drill) => {
+    const inner = `<span class="sw" style="background:var(${color})"></span><b>${num(n)}</b> ${label}`;
+    return can ? `<button type="button" data-drill="${drill}">${inner}</button>` : `<span class="part">${inner}</span>`;
+  };
+  const seg = (n, color) => n && total ? `<span style="width:${(n / total) * 100}%;background:var(${color})"></span>` : '';
+  return `<div class="booked">
+    <div class="head">${total ? `${num(total)} booked call${total === 1 ? '' : 's'} already happened in these dates` : 'No booked calls have happened yet in these dates'}</div>
+    ${total ? `<div class="stack" role="img" aria-label="${showed} showed, ${no} no-show, ${un} not marked">${seg(showed, '--good-ink')}${seg(no, '--bad-ink')}${seg(un, '--warn-ink')}</div>
+    <div class="parts">${part(showed, 'showed up', '--good-ink', 'bookedToShow')}${part(no, "didn't show", '--bad-ink', 'noShowRate')}${part(un, 'not marked yet in GHL', '--warn-ink', 'unmarked')}</div>` : ''}
+    <div class="note">${up ? `${num(up)} more booked call${up === 1 ? ' is' : 's are'} coming up. ` : ''}Showed + didn't show + not marked = ${num(total)}. "Not marked" means the call is over but nobody set Showed or No-show on it in GHL.</div>
+  </div>`;
+}
 function render() {
   $('rangeLabel').textContent = range.label;
   renderCompareLine();
@@ -679,7 +771,8 @@ function render() {
   $('updated').textContent = `Data as of ${ts.toLocaleString('en-US', { timeZone: TZ(), dateStyle: 'medium', timeStyle: 'short' })} · syncs from GoHighLevel every 30 min`;
   let html = '';
   const head = (i, title) => `<h2><span><span class="num">${i}</span> · ${title}</span></h2>`;
-  ROWS.forEach(([title, tiles], i) => { html += `<section class="row sec-${i + 1}">${head(i + 1, title.replace(/^\d+ · /, ''))}<div class="tiles">${tiles.map(t => tile(...t)).join('')}</div></section>`; });
+  html += plainNumbers();
+  ROWS.forEach(([title, tiles], i) => { html += `<section class="row sec-${i + 1}">${head(i + 1, title.replace(/^\d+ · /, ''))}${i === 1 ? bookedBreakdown() : ''}<div class="tiles">${tiles.map(t => tile(...t)).join('')}</div></section>`; });
   const sources = Object.entries(cur.bySource || {}).sort((a, b) => b[1] - a[1]);
   html += `<section class="row sec-5">${head(5, 'Where leads drop off')}<div class="panels">
     <div class="panel"><h3>Funnel · ${esc(range.label)}</h3>${barList(cur.funnel, cur.totalLeads, 'funnel')}</div>
@@ -1099,7 +1192,7 @@ const STEP_ACTION = {
 function execSummary() {
   const t = pub.targets, can = !!(records || pub.detailsAvailable);
   const link = (text, drill) => can && drill ? `<a class="lnk" href="#" role="button" data-drill="${esc(drill)}">${text}</a>` : text;
-  const v = (k, u) => u === 'min' ? `${cur[k]} min` : `${cur[k]}%`;
+  const v = (k, u) => { if (u === 'min') return `${cur[k]} min`; const c = cnt(k); return c ? `${cur[k]}% (${num(c[0])} of ${num(c[1])})` : `${cur[k]}%`; };
   const g = (k, u, low) => (low ? '≤ ' : '') + (u === 'min' ? `${t[k]} min` : `${t[k]}%`);
   const n = cur.totalLeads;
   const good = [], bad = [];
@@ -1110,7 +1203,7 @@ function execSummary() {
   });
   // what's going well: best margins over goal
   for (const m of scored.filter(m => m.gap >= 0).sort((a, b) => b.gap - a.gap).slice(0, 2)) {
-    const extra = m.k === 'contactRatePct' ? ` (${cur.contacted} of ${n} leads)` : '';
+    const extra = '';
     good.push(link(`${m.name} is ${v(m.k, m.u)}${extra}, ${m.gap > 0.15 ? 'well ahead of' : 'meeting'} the ${g(m.gk, m.u, m.low)} goal.`, m.drill));
   }
   // positive momentum if there's room

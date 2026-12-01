@@ -2,6 +2,18 @@
   "_note": "Newest first. Add an entry here whenever the dashboard or sync code changes. Automatic data syncs are not listed.",
   "versions": [
     {
+      "version": "1.14.0",
+      "date": "2026-12-01",
+      "title": "Plain numbers first",
+      "changes": [
+        "Every percentage card now leads with the actual numbers, e.g. 28 of 57, with the % beside it.",
+        "Under each number, one plain sentence says what it means, e.g. \"We reached 28 of 57 new leads (talked to them, or they replied).\"",
+        "New \"In plain numbers\" box at the top: new leads → reached → booked a call → showed / didn't show / not marked → quoted → under contract → won.",
+        "Appointments row: a new bar splits the booked calls that already happened into showed up, didn't show and not marked yet in GHL (they add up to the total), plus how many are coming up.",
+        "Compare mode and the executive summary show the counts too, e.g. 21 of 39 (54%)."
+      ]
+    },
+    {
       "version": "1.13.0",
       "date": "2026-11-26",
       "title": "Ad spend, cost per result and profit per deal",
@@ -10,7 +22,7 @@
         "Spend comes from the Premier Builders Monthly Ad Spend sheet (Month | Source | Spend ($)). PPC Launch spend is filled in daily by the Google Ads script; other sources are typed in by hand. A blank Spend cell means not entered yet.",
         "A month's spend is spread evenly over its days (the current month over the days so far), so weekly numbers get their share.",
         "Dollar amounts are encrypted like contact details: they show after unlocking.",
-        "Profit: new Deal Profit field on each opportunity in GHL. Results row shows Profit (won deals) and Profit per deal; Ad spend section adds Profit \u00f7 ad spend."
+        "Profit: new Deal Profit field on each opportunity in GHL. Results row shows Profit (won deals) and Profit per deal; Ad spend section adds Profit ÷ ad spend."
       ]
     },
     {
