@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T20:28:20.086Z",
+  "generatedAt": "2026-12-09T20:34:56.331Z",
   "location": "Premier Builders",
   "targets": {
     "speedToLeadMin": 5,
@@ -31,7 +31,7 @@
     "today": {
       "label": "Today",
       "from": 1796792400000,
-      "to": 1796848100086,
+      "to": 1796848496331,
       "current": {
         "totalLeads": 0,
         "speedToLeadAvgMin": null,
@@ -748,7 +748,7 @@
     "thisWeek": {
       "label": "This week",
       "from": 1796619600000,
-      "to": 1796848100086,
+      "to": 1796848496331,
       "current": {
         "totalLeads": 3,
         "speedToLeadAvgMin": null,
@@ -1469,8 +1469,8 @@
     },
     "last7": {
       "label": "Last 7 days",
-      "from": 1796243300086,
-      "to": 1796848100086,
+      "from": 1796243696331,
+      "to": 1796848496331,
       "current": {
         "totalLeads": 10,
         "speedToLeadAvgMin": 12,
@@ -1830,8 +1830,8 @@
     },
     "last30": {
       "label": "Last 30 days",
-      "from": 1794256100086,
-      "to": 1796848100086,
+      "from": 1794256496331,
+      "to": 1796848496331,
       "current": {
         "totalLeads": 62,
         "speedToLeadAvgMin": 77,
@@ -2192,8 +2192,8 @@
     },
     "last90": {
       "label": "Last 90 days",
-      "from": 1789072100086,
-      "to": 1796848100086,
+      "from": 1789072496331,
+      "to": 1796848496331,
       "current": {
         "totalLeads": 128,
         "speedToLeadAvgMin": 75,
@@ -2202,14 +2202,14 @@
         "calledWithin5Pct": 61.4,
         "contacted": 64,
         "contactRatePct": 50,
-        "bookedCalls": 25,
+        "bookedCalls": 24,
         "showed": 7,
-        "leadToBookedPct": 19.5,
-        "bookedToShowPct": 28,
+        "leadToBookedPct": 18.8,
+        "bookedToShowPct": 29.2,
         "noShows": 6,
-        "noShowPct": 24,
+        "noShowPct": 25,
         "leadToShowPct": 5.5,
-        "unmarkedCalls": 12,
+        "unmarkedCalls": 11,
         "upcomingCalls": 1,
         "qualified": 26,
         "quotesSent": 23,
@@ -2265,24 +2265,24 @@
             128
           ],
           "leadToBookedPct": [
-            25,
+            24,
             128
           ],
           "noShowPct": [
             6,
-            25
+            24
           ],
           "bookedToShowPct": [
             7,
-            25
+            24
           ],
           "leadToShowPct": [
             7,
             128
           ],
           "unmarkedCalls": [
-            12,
-            25
+            11,
+            24
           ],
           "quoteValue": [
             5,
@@ -2383,14 +2383,14 @@
         "calledWithin5Pct": null,
         "contacted": 89,
         "contactRatePct": 49.7,
-        "bookedCalls": 98,
+        "bookedCalls": 99,
         "showed": 0,
-        "leadToBookedPct": 54.7,
+        "leadToBookedPct": 55.3,
         "bookedToShowPct": 0,
         "noShows": 21,
-        "noShowPct": 21.4,
+        "noShowPct": 21.2,
         "leadToShowPct": 0,
-        "unmarkedCalls": 77,
+        "unmarkedCalls": 78,
         "upcomingCalls": 1,
         "qualified": 27,
         "quotesSent": 13,
@@ -2442,24 +2442,24 @@
             179
           ],
           "leadToBookedPct": [
-            98,
+            99,
             179
           ],
           "noShowPct": [
             21,
-            98
+            99
           ],
           "bookedToShowPct": [
             0,
-            98
+            99
           ],
           "leadToShowPct": [
             0,
             179
           ],
           "unmarkedCalls": [
-            77,
-            98
+            78,
+            99
           ],
           "quoteValue": [
             0,
@@ -2556,7 +2556,7 @@
     "thisMonth": {
       "label": "This month",
       "from": 1796101200000,
-      "to": 1796848100086,
+      "to": 1796848496331,
       "current": {
         "totalLeads": 14,
         "speedToLeadAvgMin": 9,
@@ -3279,7 +3279,7 @@
     "thisQuarter": {
       "label": "This quarter",
       "from": 1790827200000,
-      "to": 1796848100086,
+      "to": 1796848496331,
       "current": {
         "totalLeads": 110,
         "speedToLeadAvgMin": 72,
