@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T20:22:31.163Z",
+  "generatedAt": "2026-12-09T20:28:20.086Z",
   "location": "Premier Builders",
   "targets": {
     "speedToLeadMin": 5,
@@ -31,7 +31,7 @@
     "today": {
       "label": "Today",
       "from": 1796792400000,
-      "to": 1796847751163,
+      "to": 1796848100086,
       "current": {
         "totalLeads": 0,
         "speedToLeadAvgMin": null,
@@ -748,7 +748,7 @@
     "thisWeek": {
       "label": "This week",
       "from": 1796619600000,
-      "to": 1796847751163,
+      "to": 1796848100086,
       "current": {
         "totalLeads": 3,
         "speedToLeadAvgMin": null,
@@ -1469,8 +1469,8 @@
     },
     "last7": {
       "label": "Last 7 days",
-      "from": 1796242951163,
-      "to": 1796847751163,
+      "from": 1796243300086,
+      "to": 1796848100086,
       "current": {
         "totalLeads": 10,
         "speedToLeadAvgMin": 12,
@@ -1830,8 +1830,8 @@
     },
     "last30": {
       "label": "Last 30 days",
-      "from": 1794255751163,
-      "to": 1796847751163,
+      "from": 1794256100086,
+      "to": 1796848100086,
       "current": {
         "totalLeads": 62,
         "speedToLeadAvgMin": 77,
@@ -2192,8 +2192,8 @@
     },
     "last90": {
       "label": "Last 90 days",
-      "from": 1789071751163,
-      "to": 1796847751163,
+      "from": 1789072100086,
+      "to": 1796848100086,
       "current": {
         "totalLeads": 128,
         "speedToLeadAvgMin": 75,
@@ -2556,7 +2556,7 @@
     "thisMonth": {
       "label": "This month",
       "from": 1796101200000,
-      "to": 1796847751163,
+      "to": 1796848100086,
       "current": {
         "totalLeads": 14,
         "speedToLeadAvgMin": 9,
@@ -3279,7 +3279,7 @@
     "thisQuarter": {
       "label": "This quarter",
       "from": 1790827200000,
-      "to": 1796847751163,
+      "to": 1796848100086,
       "current": {
         "totalLeads": 110,
         "speedToLeadAvgMin": 72,
