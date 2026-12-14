@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T18:14:30.213Z",
+  "generatedAt": "2026-12-14T21:18:37.419Z",
   "location": "Premier Builders",
   "targets": {
     "speedToLeadMin": 5,
@@ -31,7 +31,7 @@
     "today": {
       "label": "Today",
       "from": 1797224400000,
-      "to": 1797272070213,
+      "to": 1797283117419,
       "current": {
         "totalLeads": 0,
         "speedToLeadAvgMin": null,
@@ -747,7 +747,7 @@
     "thisWeek": {
       "label": "This week",
       "from": 1797224400000,
-      "to": 1797272070213,
+      "to": 1797283117419,
       "current": {
         "totalLeads": 0,
         "speedToLeadAvgMin": null,
@@ -1464,8 +1464,8 @@
     },
     "last7": {
       "label": "Last 7 days",
-      "from": 1796667270213,
-      "to": 1797272070213,
+      "from": 1796678317419,
+      "to": 1797283117419,
       "current": {
         "totalLeads": 7,
         "speedToLeadAvgMin": null,
@@ -1825,8 +1825,8 @@
     },
     "last30": {
       "label": "Last 30 days",
-      "from": 1794680070213,
-      "to": 1797272070213,
+      "from": 1794691117419,
+      "to": 1797283117419,
       "current": {
         "totalLeads": 54,
         "speedToLeadAvgMin": 114,
@@ -1864,9 +1864,9 @@
         "profitPerDeal": null,
         "profitRoi": null,
         "quoteToClosePct": 0,
-        "missedCallPct": 38.1,
-        "missedCalls": 8,
-        "inboundCalls": 21,
+        "missedCallPct": 35,
+        "missedCalls": 7,
+        "inboundCalls": 20,
         "ahLeads": 37,
         "ahSharePct": 68.5,
         "ahContactRatePct": 35.1,
@@ -1948,8 +1948,8 @@
             16
           ],
           "missedCallPct": [
-            8,
-            21
+            7,
+            20
           ],
           "ahSharePct": [
             37,
@@ -2043,9 +2043,9 @@
         "profitPerDeal": null,
         "profitRoi": null,
         "quoteToClosePct": 0,
-        "missedCallPct": 22.7,
-        "missedCalls": 5,
-        "inboundCalls": 22,
+        "missedCallPct": 26.1,
+        "missedCalls": 6,
+        "inboundCalls": 23,
         "ahLeads": 21,
         "ahSharePct": 51.2,
         "ahContactRatePct": 42.9,
@@ -2126,8 +2126,8 @@
             19
           ],
           "missedCallPct": [
-            5,
-            22
+            6,
+            23
           ],
           "ahSharePct": [
             21,
@@ -2187,8 +2187,8 @@
     },
     "last90": {
       "label": "Last 90 days",
-      "from": 1789496070213,
-      "to": 1797272070213,
+      "from": 1789507117419,
+      "to": 1797283117419,
       "current": {
         "totalLeads": 131,
         "speedToLeadAvgMin": 75,
@@ -2551,7 +2551,7 @@
     "thisMonth": {
       "label": "This month",
       "from": 1796101200000,
-      "to": 1797272070213,
+      "to": 1797283117419,
       "current": {
         "totalLeads": 19,
         "speedToLeadAvgMin": 9,
@@ -2768,9 +2768,9 @@
         "profitPerDeal": null,
         "profitRoi": null,
         "quoteToClosePct": 0,
-        "missedCallPct": 50,
-        "missedCalls": 3,
-        "inboundCalls": 6,
+        "missedCallPct": 57.1,
+        "missedCalls": 4,
+        "inboundCalls": 7,
         "ahLeads": 13,
         "ahSharePct": 59.1,
         "ahContactRatePct": 53.8,
@@ -2850,8 +2850,8 @@
             9
           ],
           "missedCallPct": [
-            3,
-            6
+            4,
+            7
           ],
           "ahSharePct": [
             13,
@@ -3274,7 +3274,7 @@
     "thisQuarter": {
       "label": "This quarter",
       "from": 1790827200000,
-      "to": 1797272070213,
+      "to": 1797283117419,
       "current": {
         "totalLeads": 115,
         "speedToLeadAvgMin": 72,
