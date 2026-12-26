@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T17:46:51.662Z",
+  "generatedAt": "2026-12-26T20:02:41.490Z",
   "location": "Premier Builders",
   "targets": {
     "speedToLeadMin": 5,
@@ -31,7 +31,7 @@
     "today": {
       "label": "Today",
       "from": 1798261200000,
-      "to": 1798307211662,
+      "to": 1798315361490,
       "current": {
         "totalLeads": 3,
         "speedToLeadAvgMin": null,
@@ -210,20 +210,20 @@
         ]
       },
       "previous": {
-        "totalLeads": 0,
-        "speedToLeadAvgMin": null,
-        "speedToLeadMedianMin": null,
-        "slowLeads": 0,
-        "calledWithin5Pct": null,
+        "totalLeads": 1,
+        "speedToLeadAvgMin": 201,
+        "speedToLeadMedianMin": 201,
+        "slowLeads": 1,
+        "calledWithin5Pct": 0,
         "contacted": 0,
-        "contactRatePct": null,
+        "contactRatePct": 0,
         "bookedCalls": 0,
         "showed": 0,
-        "leadToBookedPct": null,
+        "leadToBookedPct": 0,
         "bookedToShowPct": null,
         "noShows": 0,
         "noShowPct": null,
-        "leadToShowPct": null,
+        "leadToShowPct": 0,
         "unmarkedCalls": 0,
         "upcomingCalls": 0,
         "qualified": 0,
@@ -250,9 +250,9 @@
         "missedCalls": 0,
         "inboundCalls": 0,
         "ahLeads": 0,
-        "ahSharePct": null,
+        "ahSharePct": 0,
         "ahContactRatePct": null,
-        "bhContactRatePct": null,
+        "bhContactRatePct": 0,
         "ahSpeedAvgMin": null,
         "ahWithin5Pct": null,
         "ahQuoted": 0,
@@ -263,19 +263,21 @@
         "aiTransferred": 0,
         "aiLeads": 0,
         "aiCallbacks": null,
-        "bySource": {},
+        "bySource": {
+          "PPC Launch": 1
+        },
         "counts": {
           "calledWithin5Pct": [
             0,
-            0
+            1
           ],
           "contactRatePct": [
             0,
-            0
+            1
           ],
           "leadToBookedPct": [
             0,
-            0
+            1
           ],
           "noShowPct": [
             0,
@@ -287,7 +289,7 @@
           ],
           "leadToShowPct": [
             0,
-            0
+            1
           ],
           "unmarkedCalls": [
             0,
@@ -314,16 +316,16 @@
             0
           ],
           "speedToLeadAvgMin": [
-            0,
-            0
+            1,
+            1
           ],
           "speedToLeadMedianMin": [
-            0,
-            0
+            1,
+            1
           ],
           "slowLeads": [
-            0,
-            0
+            1,
+            1
           ],
           "missedCallPct": [
             0,
@@ -331,7 +333,7 @@
           ],
           "ahSharePct": [
             0,
-            0
+            1
           ],
           "ahContactRatePct": [
             0,
@@ -339,7 +341,7 @@
           ],
           "bhContactRatePct": [
             0,
-            0
+            1
           ],
           "ahWithin5Pct": [
             0,
@@ -354,7 +356,7 @@
         "funnel": [
           [
             "Leads",
-            0,
+            1,
             "newLeads"
           ],
           [
@@ -748,7 +750,7 @@
     "thisWeek": {
       "label": "This week",
       "from": 1797829200000,
-      "to": 1798307211662,
+      "to": 1798315361490,
       "current": {
         "totalLeads": 14,
         "speedToLeadAvgMin": 65,
@@ -1470,8 +1472,8 @@
     },
     "last7": {
       "label": "Last 7 days",
-      "from": 1797702411662,
-      "to": 1798307211662,
+      "from": 1797710561490,
+      "to": 1798315361490,
       "current": {
         "totalLeads": 16,
         "speedToLeadAvgMin": 65,
@@ -1653,13 +1655,13 @@
         ]
       },
       "previous": {
-        "totalLeads": 8,
+        "totalLeads": 7,
         "speedToLeadAvgMin": 3,
         "speedToLeadMedianMin": 3,
         "slowLeads": 0,
         "calledWithin5Pct": 100,
-        "contacted": 5,
-        "contactRatePct": 62.5,
+        "contacted": 4,
+        "contactRatePct": 57.1,
         "bookedCalls": 0,
         "showed": 0,
         "leadToBookedPct": 0,
@@ -1692,11 +1694,11 @@
         "missedCallPct": 75,
         "missedCalls": 3,
         "inboundCalls": 4,
-        "ahLeads": 6,
-        "ahSharePct": 75,
-        "ahContactRatePct": 50,
+        "ahLeads": 5,
+        "ahSharePct": 71.4,
+        "ahContactRatePct": 40,
         "bhContactRatePct": 100,
-        "ahSpeedAvgMin": 826,
+        "ahSpeedAvgMin": 664,
         "ahWithin5Pct": 0,
         "ahQuoted": 0,
         "aiCalls": 0,
@@ -1707,7 +1709,7 @@
         "aiLeads": 0,
         "aiCallbacks": null,
         "bySource": {
-          "PPC Launch": 8
+          "PPC Launch": 7
         },
         "counts": {
           "calledWithin5Pct": [
@@ -1715,12 +1717,12 @@
             2
           ],
           "contactRatePct": [
-            5,
-            8
+            4,
+            7
           ],
           "leadToBookedPct": [
             0,
-            8
+            7
           ],
           "noShowPct": [
             0,
@@ -1732,7 +1734,7 @@
           ],
           "leadToShowPct": [
             0,
-            8
+            7
           ],
           "unmarkedCalls": [
             0,
@@ -1748,7 +1750,7 @@
           ],
           "contactToQuotePct": [
             0,
-            5
+            4
           ],
           "quoteToContractPct": [
             0,
@@ -1775,12 +1777,12 @@
             4
           ],
           "ahSharePct": [
-            6,
-            8
+            5,
+            7
           ],
           "ahContactRatePct": [
-            3,
-            6
+            2,
+            5
           ],
           "bhContactRatePct": [
             2,
@@ -1788,23 +1790,23 @@
           ],
           "ahWithin5Pct": [
             0,
-            6
+            5
           ],
           "ahSpeedAvgMin": [
-            6,
-            6
+            5,
+            5
           ]
         },
         "bookedFirst": 0,
         "funnel": [
           [
             "Leads",
-            8,
+            7,
             "newLeads"
           ],
           [
             "Contacted",
-            5,
+            4,
             "contacted"
           ],
           [
@@ -1832,8 +1834,8 @@
     },
     "last30": {
       "label": "Last 30 days",
-      "from": 1795715211662,
-      "to": 1798307211662,
+      "from": 1795723361490,
+      "to": 1798315361490,
       "current": {
         "totalLeads": 45,
         "speedToLeadAvgMin": 105,
@@ -2196,8 +2198,8 @@
     },
     "last90": {
       "label": "Last 90 days",
-      "from": 1790531211662,
-      "to": 1798307211662,
+      "from": 1790539361490,
+      "to": 1798315361490,
       "current": {
         "totalLeads": 141,
         "speedToLeadAvgMin": 71,
@@ -2563,7 +2565,7 @@
     "thisMonth": {
       "label": "This month",
       "from": 1796101200000,
-      "to": 1798307211662,
+      "to": 1798315361490,
       "current": {
         "totalLeads": 40,
         "speedToLeadAvgMin": 28,
@@ -3289,7 +3291,7 @@
     "thisQuarter": {
       "label": "This quarter",
       "from": 1790827200000,
-      "to": 1798307211662,
+      "to": 1798315361490,
       "current": {
         "totalLeads": 136,
         "speedToLeadAvgMin": 69,
